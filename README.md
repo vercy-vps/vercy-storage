@@ -50,7 +50,8 @@ const file = await put('avatars/avatar.png', fileBuffer, {
 });
 
 console.log(file.url);
-// Output: https://storage.vercy.fun/avatars/fil609gu9qt369pbbt4kga969fv.png
+// Output: https://your-domain.com/media/avatars/fil609gu9qt369pbbt4kga969fv.png
+// (Automatically uses your verified custom domain or *.vercy.fun subdomain, with storage.vercy.fun as fallback)
 ```
 
 ### 2. Responsive Image Sizing URLs
@@ -72,7 +73,7 @@ const webpUrl = `${file.url}?size=md`;
 import { del } from '@vercy/storage';
 
 // Delete by URL or Pathname (single or array)
-await del('https://storage.vercy.fun/avatars/fil609gu9qt369pbbt4kga969fv.png');
+await del('https://your-domain.com/media/avatars/fil609gu9qt369pbbt4kga969fv.png');
 await del(['avatars/pic1.png', 'avatars/pic2.png']);
 ```
 

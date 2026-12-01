@@ -3,7 +3,7 @@ export type StorageAccess = 'public' | 'private';
 export interface PutOptions {
   /**
    * Access level for the file.
-   * - 'public' (default): Accessible directly over the internet via https://storage.vercy.fun.
+   * - 'public' (default): Accessible directly over the internet via your project's domain (e.g. https://your-domain.com/media/<pathname>), with https://storage.vercy.fun as fallback.
    * - 'private': Requires an HMAC-signed presigned download URL to view or download.
    */
   access?: StorageAccess;

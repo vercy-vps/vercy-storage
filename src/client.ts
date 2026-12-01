@@ -273,11 +273,14 @@ export async function head(
   urlOrPathname: string,
   options: DelOptions = {}
 ): Promise<StorageFile | null> {
-  // Extract clean pathname if full URL was provided
+  // Extract clean pathname if full URL was provided (supports both /media/<pathname> and root URLs)
   let cleanPath = urlOrPathname;
   try {
     const parsed = new URL(urlOrPathname);
     cleanPath = parsed.pathname.replace(/^\/+/, '');
+    if (cleanPath.startsWith('media/')) {
+      cleanPath = cleanPath.slice('media/'.length);
+    }
   } catch {}
 
   const token = resolveToken(options.token);
